@@ -1,0 +1,15 @@
+name: Build GDExtension
+on: [push]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SCons
+        run: pip install scons
+      - name: Compile Extension
+        run: scons platform=${{ matrix.os == 'ubuntu-latest' && 'linux' || 'macos' }} target=template_release
